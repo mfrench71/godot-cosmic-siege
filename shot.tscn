@@ -3,7 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://cr1wks11wxeh2" path="res://sprites/shot.png" id="1_awion"]
 [ext_resource type="Script" uid="uid://djpfsxmqucd1j" path="res://shot.gd" id="2_3ldfn"]
 
-[node name="Shot" type="Sprite2D" unique_id=343139597]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xth8"]
+size = Vector2(1, 4)
+
+[node name="Shot" type="Area2D" unique_id=1200866119]
+script = ExtResource("2_3ldfn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1279669064]
 texture = ExtResource("1_awion")
 centered = false
-script = ExtResource("2_3ldfn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1483326152]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_6xth8")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

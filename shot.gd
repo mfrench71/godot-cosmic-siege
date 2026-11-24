@@ -1,4 +1,4 @@
-extends Sprite2D
+extends Area2D
 
 const SPEED = 4 # pixels per tick, the same as the arcade's shot: 240 pixels per second
 const TOP = 36 # the arcade's shot goes no higher than this
@@ -8,3 +8,8 @@ func _physics_process(_delta):
 	position.y -= SPEED
 	if position.y < TOP:
 		queue_free()
+
+# Godot runs this when another Area2D, such as the alien, enters the shot's shape
+func _on_area_entered(area: Area2D) -> void:
+	area.queue_free() # remove the alien
+	queue_free() # and the shot
