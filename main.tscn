@@ -17,4 +17,4 @@ texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
 
 [node name="Alien" parent="." unique_id=717611648 instance=ExtResource("3_h2yge")]
-position = Vector2(64, 132)
+position = Vector2(32, 132)
