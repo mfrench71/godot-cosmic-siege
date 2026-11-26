@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://083nb6j0bduu"]
+
+[ext_resource type="Texture2D" uid="uid://cqvdgqesygs31" path="res://sprites/alien-middle.png" id="1_px53e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xth8"]
+size = Vector2(11, 8)
+
+[node name="Alien" type="Area2D" unique_id=717611648]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1802684694]
+texture = ExtResource("1_px53e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=964565609]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_6xth8")
