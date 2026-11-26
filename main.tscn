@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cxq4iy08slvnl" path="res://sprites/cannon.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://sl4o4fgyvxw1" path="res://cannon.gd" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://dhiu6g4jnxmg5" path="res://alien.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://i55a4qnnci53" path="res://grid.gd" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=1194361804]
 
@@ -16,5 +16,6 @@ position = Vector2(24, 220)
 texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
 
-[node name="Alien" parent="." unique_id=717611648 instance=ExtResource("3_h2yge")]
+[node name="Grid" type="Node2D" parent="." unique_id=1541829749]
 position = Vector2(32, 132)
+script = ExtResource("3_h2yge")
