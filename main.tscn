@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://sl4o4fgyvxw1" path="res://cannon.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://i55a4qnnci53" path="res://grid.gd" id="3_h2yge"]
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ex5d4"]
+a = Vector2(0, -128)
+b = Vector2(0, 128)
+
 [node name="Main" type="Node2D" unique_id=1194361804]
 
 [node name="Label" type="Label" parent="." unique_id=743415536]
@@ -19,3 +23,18 @@ script = ExtResource("2_0xm2m")
 [node name="Grid" type="Node2D" parent="." unique_id=1541829749]
 position = Vector2(32, 132)
 script = ExtResource("3_h2yge")
+
+[node name="RightEdge" type="Area2D" parent="." unique_id=1722988332]
+position = Vector2(213.5, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightEdge" unique_id=786839857]
+shape = SubResource("SegmentShape2D_ex5d4")
+
+[node name="LeftEdge" type="Area2D" parent="." unique_id=839766724]
+position = Vector2(9.5, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftEdge" unique_id=2022214380]
+shape = SubResource("SegmentShape2D_ex5d4")
+
+[connection signal="area_entered" from="RightEdge" to="Grid" method="_on_right_edge_area_entered"]
+[connection signal="area_entered" from="LeftEdge" to="Grid" method="_on_left_edge_area_entered"]
